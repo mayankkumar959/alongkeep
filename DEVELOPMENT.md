@@ -20,3 +20,6 @@ Private Supabase Storage upload, listing, authenticated download and deletion fo
 
 ## Reminder center
 Manual reminders use the existing reminders table: add, edit, complete, reopen and delete, with local-time input converted to a UTC timestamp. Reminder lists are paginated. These are dashboard reminders only; no background scheduler, delivery channel or push notification is configured. Test with separate households and time zones before release.
+
+## Record management UI
+Home summary and record management live in separate components. Record lists support local search, expiry-status filtering and name/date sorting. They operate on loaded rows only; server-side record pagination and full dataset counts are pending.
