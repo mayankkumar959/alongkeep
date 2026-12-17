@@ -12,3 +12,6 @@ The preview provides user-triggered email OTP verification, required before join
 
 ## CI database checks
 Both historical Supabase and current Neon migrations are tested in separate disposable PostgreSQL runners. The Neon fixture models the managed user UUID and verified-email flag, and checks owner, viewer, outsider, anonymous and scheduler RPC grants. This is not a substitute for real JWT, cookie, email, storage and browser integration tests.
+
+## Same-origin database transport
+Browser queries go through /api/data on the app's own origin rather than directly to the cross-origin Neon Data API. The server checks the managed session, retrieves a user JWT and forwards only explicitly permitted tables/RPCs to the configured Neon endpoint; database RLS still applies. Mutations require same-origin requests. Failed household loading now offers Retry connection instead of leaving a silently disabled form. Verify authenticated CRUD from a real browser before claiming the issue resolved.
