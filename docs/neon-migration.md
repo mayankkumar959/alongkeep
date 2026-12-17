@@ -18,3 +18,6 @@ Browser queries go through /api/data on the app's own origin rather than directl
 
 ## Household creation hotfix
 Migration 007 was applied to the isolated Neon development database. SELECT RLS checks the new tuple's owner_id directly, so INSERT ... RETURNING can return the created household before a stable helper can see it. Shared-member access and INSERT owner checks are unchanged. The smoke test now reproduces the application's INSERT RETURNING behavior. No RLS bypass or public access was added.
+
+## Premium UI refresh
+The protected development preview now uses a compact home switcher, responsive photo cards, real database-driven counts and dates, and the original prototype's illustrative category assets. These are category illustrations, not photos of a user's actual possessions. Original static prototype unchanged. Visual parity remains partial; public release requires upstream asset/author permission.
