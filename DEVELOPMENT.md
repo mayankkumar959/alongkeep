@@ -53,3 +53,6 @@ GitHub Actions checks unit tests, TypeScript and production build on development
 
 ## Maintenance and LPG history
 Migration 006 adds shared service/refill history with optional cost and notes. The authorized RPC atomically writes a visit and, if an interval exists, updates the next due date based on the latest logged date. Older entries do not move a newer schedule backward. Dates use India calendar time. History is append-only in this MVP; deleting its parent removes history. Live database and concurrency tests are pending.
+
+## Disposable database smoke checks
+CI applies migrations to PostgreSQL 16 with minimal auth/storage schema shims, then checks owner/viewer/outsider isolation, service history and scan quota. The shim is not a real Supabase instance and cannot verify Auth, Storage HTTP APIs, PostgREST, provider integrations or production security. Never apply tests/sql/fixture.sql to a real project. A full disposable Supabase environment remains necessary before release.
