@@ -27,6 +27,10 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
 
   database-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [supabase, neon]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -48,15 +52,19 @@ jobs:
       PGPORT: '5432'
       PGUSER: postgres
       PGDATABASE: alongkeep_ci
+      DB_PROVIDER: ${{ matrix.provider }}
     steps:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - name: Apply migrations on disposable PostgreSQL
         run: |
-          psql -v ON_ERROR_STOP=1 -f tests/sql/fixture.sql
-          for migration in supabase/migrations/*.sql; do
+          if [ "$DB_PROVIDER" = neon ]; then fixture=tests/sql/neon-fixture.sql; else fixture=tests/sql/fixture.sql; fi
+          psql -v ON_ERROR_STOP=1 -f "$fixture"
+          for migration in "$DB_PROVIDER"/migrations/*.sql; do
             psql -v ON_ERROR_STOP=1 -f "$migration"
           done
       - name: Check database roles and service scheduling
-        run: psql -v ON_ERROR_STOP=1 -f tests/sql/smoke.sql
+        run: |
+          if [ "$DB_PROVIDER" = neon ]; then smoke=tests/sql/neon-smoke.sql; else smoke=tests/sql/smoke.sql; fi
+          psql -v ON_ERROR_STOP=1 -f "$smoke"

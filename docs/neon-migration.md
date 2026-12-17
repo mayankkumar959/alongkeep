@@ -9,3 +9,6 @@ The server verifies the session and owner_id on every list/upload/download/delet
 
 ## Email verification and push
 The preview provides user-triggered email OTP verification, required before joining a household. Test real OTP delivery and recovery using an authorized test email. Auth proxy responses are explicitly private/no-store. Optional push uses a dedicated restricted Neon scheduler connection and refuses owner credentials. `neon/optional/push-scheduler-role.sql` is a provisioning template; do not apply it blindly. Provision login/password securely, verify only the two RPC grants and no app table access, set VAPID and CRON secrets, and configure a daily production scheduler only after testing. No live push delivery or recurring cron is enabled in staging. Gemini remains disabled until a provider key and budget/privacy review are available.
+
+## CI database checks
+Both historical Supabase and current Neon migrations are tested in separate disposable PostgreSQL runners. The Neon fixture models the managed user UUID and verified-email flag, and checks owner, viewer, outsider, anonymous and scheduler RPC grants. This is not a substitute for real JWT, cookie, email, storage and browser integration tests.
