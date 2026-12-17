@@ -3,7 +3,7 @@ import {useEffect,useRef,useState,type FormEvent} from "react";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import {documentName,displayDocumentName,isDocumentSignature,MAX_DOCUMENT_BYTES} from "../lib/documents.mjs";
 const BUCKET="alongkeep-documents";
-type Paper={name:string;created_at?:string;metadata?:{size?:number}|null};
+type Paper={name:string;created_at?:string|null;metadata?:{size?:number}|null};
 function errorMessage(error:unknown){return error&&typeof error==="object"&&"message" in error?String(error.message):String(error)}
 export default function DocumentVault({db,home}:{db:SupabaseClient;home:string}){
  const [papers,setPapers]=useState<Paper[]>([]),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[offset,setOffset]=useState(0),[hasMore,setHasMore]=useState(false);
