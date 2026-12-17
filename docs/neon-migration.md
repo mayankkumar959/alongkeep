@@ -21,3 +21,6 @@ Migration 007 was applied to the isolated Neon development database. SELECT RLS 
 
 ## Premium UI refresh
 The protected development preview now uses a compact home switcher, responsive photo cards, real database-driven counts and dates, and the original prototype's illustrative category assets. These are category illustrations, not photos of a user's actual possessions. Original static prototype unchanged. Visual parity remains partial; public release requires upstream asset/author permission.
+
+## App experience refresh
+Responsive sidebar on desktop, compact mobile tab bar with Papers, distinct Insurance navigation, original category illustrations, real overdue/upcoming summary, photo-card collections, warranty tickets, reminder date badges, and private document surfaces. Sample items are identified by their Demo names; no fabricated metrics. Default selection prefers an existing non-DEMO home. Still not a full port of all prototype screens; no original mock contact or payment actions were made live.
