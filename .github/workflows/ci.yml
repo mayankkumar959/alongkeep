@@ -68,3 +68,25 @@ jobs:
         run: |
           if [ "$DB_PROVIDER" = neon ]; then smoke=tests/sql/neon-smoke.sql; else smoke=tests/sql/smoke.sql; fi
           psql -v ON_ERROR_STOP=1 -f "$smoke"
+
+  browser-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_NEON_DATA_API_URL: https://fixture.invalid/rest/v1
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-ui-evidence
+          path: test-results/
+          retention-days: 3

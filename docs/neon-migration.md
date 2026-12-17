@@ -24,3 +24,5 @@ The protected development preview now uses a compact home switcher, responsive p
 
 ## App experience refresh
 Responsive sidebar on desktop, compact mobile tab bar with Papers, distinct Insurance navigation, original category illustrations, real overdue/upcoming summary, photo-card collections, warranty tickets, reminder date badges, and private document surfaces. Sample items are identified by their Demo names; no fabricated metrics. Default selection prefers an existing non-DEMO home. Still not a full port of all prototype screens; no original mock contact or payment actions were made live.
+
+Browser UI CI now exercises the rendered Next.js app at 390px and 1440px using intercepted synthetic responses only. It checks default non-demo home selection, collection counts, record detail, insurance, reminders, papers and horizontal overflow. Screenshots are stored as short-lived CI artifacts. These are not authenticated live database tests.

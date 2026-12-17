@@ -1,0 +1,42 @@
+import {test,expect} from "@playwright/test";
+const owner="11111111-1111-4111-8111-111111111111",home="22222222-2222-4222-8222-222222222222",demo="33333333-3333-4333-8333-333333333333";
+const day=(offset:number)=>new Date(Date.now()+offset*86400000).toISOString().slice(0,10);
+const asset=(id:string,name:string,brand:string,offset:number)=>({id,household_id:home,name,category:"Appliances",brand,warranty_ends_on:day(offset)});
+const assets=[asset("a1","Demo Refrigerator","Samsung",5),asset("a2","Demo Washing Machine","LG",-12),asset("a3","Demo Air Conditioner","Daikin",180)];
+const policy={id:"p1",household_id:home,name:"Demo Health Insurance",insurer:"Example Insurance",expires_on:day(15)};
+const service={id:"s1",household_id:home,name:"Demo LPG refill",kind:"lpg",provider:"Sample agency",next_due_on:day(3),interval_days:30};
+const user={id:owner,name:"Preview User",email:"fixture@example.test",emailVerified:true,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+test("household data and responsive navigation",async({page},testInfo)=>{
+ // Browser-only synthetic responses. Never bypass authentication on a deployed app.
+ await page.route("**/api/auth/**",async route=>route.fulfill({json:{user,session:{id:"fixture-session",userId:owner,token:"fixture-not-a-real-token",expiresAt:new Date(Date.now()+86400000).toISOString(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}}));
+ await page.route("**/api/data/**",async route=>{
+  const path=new URL(route.request().url()).pathname.split("/").pop();
+  const body=path==="households"?[{id:demo,owner_id:owner,name:"DEMO - Sample Home"},{id:home,owner_id:owner,name:"khora"}]:path==="assets"?assets:path==="insurance_policies"?[policy]:path==="home_services"?[service]:path==="reminders"?[{id:"r1",title:"Demo: Book LPG refill",due_at:new Date(Date.now()+86400000).toISOString(),completed_at:null}]:[];
+  await route.fulfill({json:body});
+ });
+ await page.route("**/api/documents?**",r=>r.fulfill({json:{papers:[],limit:50}}));
+ await page.goto("/");
+ await expect(page.getByRole("heading",{name:"Home, in good order."})).toBeVisible({timeout:20000});
+ await expect(page.locator(".home-switch select")).toHaveValue(home);
+ await expect(page.locator(".stat-card").first()).toContainText("3");
+ await expect(page.locator(".premium-due").first()).toBeVisible();
+ await expect(page.locator(".record-art[data-art='fridge']").first()).toHaveCSS("background-size","cover");
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath("dashboard.png"),fullPage:true,animations:"disabled"});
+ await page.getByRole("navigation",{name:"Main navigation"}).getByRole("button",{name:"Things",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Things you own"})).toBeVisible();
+ await expect(page.locator(".collection-card")).toHaveCount(3);
+ await page.screenshot({path:testInfo.outputPath("things.png"),fullPage:true,animations:"disabled"});
+ await page.getByRole("button",{name:"Open Demo Refrigerator"}).click();
+ await expect(page.getByRole("heading",{name:"Demo Refrigerator",exact:true})).toBeVisible();
+ await expect(page.locator(".warranty-ticket")).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath("detail.png"),fullPage:true,animations:"disabled"});
+ await page.getByRole("navigation",{name:"Main navigation"}).getByRole("button",{name:"Insurance",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Your insurance"})).toBeVisible();
+ await expect(page.locator(".collection-card")).toHaveCount(1);
+ await page.getByRole("navigation",{name:"Main navigation"}).getByRole("button",{name:"Reminders",exact:true}).click();
+ await expect(page.getByText("Demo: Book LPG refill")).toBeVisible();
+ await page.getByRole("navigation",{name:"Main navigation"}).getByRole("button",{name:"Papers",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Your papers"})).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
