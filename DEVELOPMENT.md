@@ -47,3 +47,6 @@ Home now uses real due-date cards and a later-date agenda rather than sample cou
 
 ## Account recovery
 Password reset email request, recovery-link handling and authenticated password change are included. Allow the exact redirect URL /?recovery=1 for each approved environment in Supabase Auth and configure email delivery. Test expired/reused links, valid reset, signed-in password changes and invalid links. Auth email delivery and recovery flow have not been tested live. Run npm run check after installation for tests, typecheck and build.
+
+## Build and session review
+GitHub Actions checks unit tests, TypeScript and production build on development/main pushes and pull requests; check the Actions run result rather than assuming it passed. The direct connector review corrected a migration delimiter, normalized a PostgREST thenable for error handling, and added guards for stale record mutations and foreground refresh. Verify switching accounts or homes during requests and revoked member access in browser tests. Local dependency installation and live database validation are still required.
