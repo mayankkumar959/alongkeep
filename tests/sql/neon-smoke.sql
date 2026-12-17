@@ -41,8 +41,8 @@ do $$ begin
  if public.consume_scan_quota() then raise exception 'Quota exceeded'; end if;
 end; $$;
 reset role;
-do $ begin
+do $$ begin
  if has_table_privilege('anonymous','public.households','SELECT') or has_table_privilege('anonymous','public.assets','SELECT') then raise exception 'Anonymous table grants'; end if;
  if has_function_privilege('anonymous','public.consume_scan_quota()','EXECUTE') or has_function_privilege('authenticated','public.claim_due_push_devices(integer)','EXECUTE') then raise exception 'Unsafe function grants'; end if;
-end; $;
+end; $$;
 rollback;
