@@ -60,3 +60,5 @@ Migration 006 adds shared service/refill history with optional cost and notes. T
 
 ## Disposable database smoke checks
 CI applies migrations to PostgreSQL 16 with minimal auth/storage schema shims, then checks owner/viewer/outsider isolation, service history and scan quota. The shim is not a real Supabase instance and cannot verify Auth, Storage HTTP APIs, PostgREST, provider integrations or production security. Never apply tests/sql/fixture.sql to a real project. A full disposable Supabase environment remains necessary before release.
+
+Neon private vault code now uses authenticated server routes; see docs/neon-migration.md. The old Supabase storage instructions are obsolete.
