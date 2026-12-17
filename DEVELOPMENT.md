@@ -41,3 +41,6 @@ Migration 005 adds opt-in device subscriptions and a service-role-only atomic da
 
 ## App navigation
 Home, Things, Reminders, Papers and Settings are separated into mobile-friendly views using the prototype color palette and existing icons. Papers remain owner-only; scan review opens an editable Things draft. This is an initial navigation/UI integration, not a pixel-perfect port of all 39 original screens. Browser testing remains required.
+
+## Detail screens and dashboard
+Home now uses real due-date cards and a later-date agenda rather than sample counts. Record details support purchase date, model and shared notes, owner-only policy number/coverage/start date, and service interval. Data is saved via existing RLS policies; service intervals are stored but do not auto-advance. Review the original visual prototype against the working UI on real devices. The original 39-screen flow is not yet fully ported.
