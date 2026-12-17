@@ -50,3 +50,6 @@ Password reset email request, recovery-link handling and authenticated password 
 
 ## Build and session review
 GitHub Actions checks unit tests, TypeScript and production build on development/main pushes and pull requests; check the Actions run result rather than assuming it passed. The direct connector review corrected a migration delimiter, normalized a PostgREST thenable for error handling, and added guards for stale record mutations and foreground refresh. Verify switching accounts or homes during requests and revoked member access in browser tests. Local dependency installation and live database validation are still required.
+
+## Maintenance and LPG history
+Migration 006 adds shared service/refill history with optional cost and notes. The authorized RPC atomically writes a visit and, if an interval exists, updates the next due date based on the latest logged date. Older entries do not move a newer schedule backward. Dates use India calendar time. History is append-only in this MVP; deleting its parent removes history. Live database and concurrency tests are pending.
