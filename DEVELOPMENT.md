@@ -1,0 +1,16 @@
+# AlongKeep development branch
+
+The original clickable prototype remains unchanged in index.html. This branch adds a separate Next.js development MVP, not a replacement for the 39 original screens. Upstream: https://github.com/faizkhanindian676-ai/alongkeep-prototype (baseline ff8c4c8). Upstream has no visible license; obtain author permission for further distribution and retain attribution.
+
+## Start
+1. Use Node 22 or newer. Run npm install.
+2. Create a fresh Supabase development project and apply supabase/migrations/202612170001_initial.sql in its SQL editor. Review and test RLS in a disposable project first.
+3. Copy .env.example to .env.local and set the public project URL and publishable key. Never add a secret/service-role key. Configure email auth and redirect URL http://localhost:3000 in Supabase.
+4. Run npm run dev, then open http://localhost:3000.
+5. Run npm test, npm run typecheck and npm run build.
+
+## Included
+Email/password signup and sign-in, sign-out, household creation, asset/warranty, insurance and service create/read/update/delete, and dashboard date-based due status. Data operations use Supabase with RLS; SQL defines owner/editor/viewer roles, with membership invitations disabled pending a secure flow.
+
+## Not done / testing
+No database is connected or provisioned by this commit. No production deployment, SMS OTP, real OCR, private document storage, push/WhatsApp notifications or full design migration. The old PWA service worker is not registered by the new Next app. The migration, full build and authenticated end-to-end flow must be tested before real data is entered. Use two unrelated test users to verify cross-household reads and writes are denied, and test owner/editor/viewer separately. Review health/insurance sharing privacy before enabling invitations. No dependency lockfile yet; generate and commit it during the first verified install.
