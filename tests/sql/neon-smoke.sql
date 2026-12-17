@@ -7,8 +7,7 @@ insert into neon_auth."user"(id,email,"emailVerified") values
  ('10000000-0000-4000-8000-000000000003','outsider@example.test',true);
 set local role authenticated;
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',true);
-insert into public.households(name) values('Test home');
-select id as home from public.households where name='Test home' \gset
+insert into public.households(name) values('Test home') returning id as home \gset
 insert into public.assets(household_id,name,category,warranty_ends_on) values(:'home','Test fridge','Appliance',current_date+2);
 insert into public.insurance_policies(household_id,name,insurer) values(:'home','Private policy','Test insurer');
 insert into public.home_services(household_id,name,kind,interval_days) values(:'home','Test LPG','lpg',30);

@@ -15,3 +15,6 @@ Both historical Supabase and current Neon migrations are tested in separate disp
 
 ## Same-origin database transport
 Browser queries go through /api/data on the app's own origin rather than directly to the cross-origin Neon Data API. The server checks the managed session, retrieves a user JWT and forwards only explicitly permitted tables/RPCs to the configured Neon endpoint; database RLS still applies. Mutations require same-origin requests. Failed household loading now offers Retry connection instead of leaving a silently disabled form. Verify authenticated CRUD from a real browser before claiming the issue resolved.
+
+## Household creation hotfix
+Migration 007 was applied to the isolated Neon development database. SELECT RLS checks the new tuple's owner_id directly, so INSERT ... RETURNING can return the created household before a stable helper can see it. Shared-member access and INSERT owner checks are unchanged. The smoke test now reproduces the application's INSERT RETURNING behavior. No RLS bypass or public access was added.
