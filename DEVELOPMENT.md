@@ -17,3 +17,6 @@ No database is connected or provisioned by this commit. No production deployment
 
 ## Document vault
 Private Supabase Storage upload, listing, authenticated download and deletion for PDF/JPEG/PNG/WebP (10 MB limit). Client validates signatures and file type, but this is not malware scanning. Test with two unrelated accounts and confirm cross-household list, download, upload and delete are blocked. Household members can read its documents under the current policy; do not enable family invitations without a separate consent and visibility review for sensitive insurance data. Delete files through the Storage API before removing a household/account; the database trigger prevents household deletion while files remain. Full account deletion workflow is not yet implemented. No private files or credentials belong in Git.
+
+## Reminder center
+Manual reminders use the existing reminders table: add, edit, complete, reopen and delete, with local-time input converted to a UTC timestamp. Reminder lists are paginated. These are dashboard reminders only; no background scheduler, delivery channel or push notification is configured. Test with separate households and time zones before release.
