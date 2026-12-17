@@ -17,8 +17,8 @@ create function public.consume_scan_quota() returns boolean
  on conflict(user_id,day_utc) do update set used=usage.used+1 where usage.used<5
  returning used into n;
  return n is not null;
- end
- $$;
+ end;
+ $;
 revoke all on function public.consume_scan_quota() from public,anon;
 grant execute on function public.consume_scan_quota() to authenticated;
 commit;
