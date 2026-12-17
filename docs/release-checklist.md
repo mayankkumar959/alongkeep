@@ -15,3 +15,5 @@ Use a disposable Supabase project and synthetic records only. Do not mark checks
 
 - [ ] Test push subscription, cron authorization, daily claim deduplication and device cleanup across accounts.
 - [ ] Test mobile navigation, record draft preservation after scan, and owner-only papers navigation.
+
+- [ ] Test password reset, recovery links, confirmation email, password change and invalid/expired links.

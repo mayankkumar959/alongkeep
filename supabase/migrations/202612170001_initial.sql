@@ -94,7 +94,8 @@ begin
   execute format('create policy household_update on public.%I for update to authenticated using(alongkeep_private.can_edit(household_id)) with check(alongkeep_private.can_edit(household_id))',t);
   execute format('create policy household_delete on public.%I for delete to authenticated using(alongkeep_private.can_edit(household_id))',t);
  end loop;
-end $$;
+end;
+$$;
 revoke all on public.households,public.household_members,public.assets,public.insurance_policies,public.home_services,public.reminders from public,anon,authenticated;
 grant select,delete on public.households to authenticated;
 grant insert(name),update(name) on public.households to authenticated;

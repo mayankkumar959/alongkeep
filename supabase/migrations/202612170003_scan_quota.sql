@@ -13,12 +13,12 @@ create function public.consume_scan_quota() returns boolean
  declare u uuid := auth.uid(); d date := (now() at time zone 'UTC')::date; n integer;
  begin
  if u is null then return false; end if;
- insert into alongkeep_private.scan_usage as usage(user_id,day_utc,used) values(u,d,1)
- on conflict(user_id,day_utc) do update set used=usage.used+1 where usage.used<5
- returning used into n;
+ insert into alongkeep_private.scan_usage as scan_row(user_id,day_utc,used) values(u,d,1)
+ on conflict(user_id,day_utc) do update set used=scan_row.used+1 where scan_row.used<5
+ returning scan_row.used into n;
  return n is not null;
  end;
- $;
+ $$;
 revoke all on function public.consume_scan_quota() from public,anon;
 grant execute on function public.consume_scan_quota() to authenticated;
 commit;

@@ -44,3 +44,6 @@ Home, Things, Reminders, Papers and Settings are separated into mobile-friendly 
 
 ## Detail screens and dashboard
 Home now uses real due-date cards and a later-date agenda rather than sample counts. Record details support purchase date, model and shared notes, owner-only policy number/coverage/start date, and service interval. Data is saved via existing RLS policies; service intervals are stored but do not auto-advance. Review the original visual prototype against the working UI on real devices. The original 39-screen flow is not yet fully ported.
+
+## Account recovery
+Password reset email request, recovery-link handling and authenticated password change are included. Allow the exact redirect URL /?recovery=1 for each approved environment in Supabase Auth and configure email delivery. Test expired/reused links, valid reset, signed-in password changes and invalid links. Auth email delivery and recovery flow have not been tested live. Run npm run check after installation for tests, typecheck and build.
