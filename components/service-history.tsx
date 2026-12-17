@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useRef,useState,type FormEvent} from "react";
-import type {SupabaseClient} from "@supabase/supabase-js";
+import type {AppDb} from "../lib/neon-client";
 import {errorMessage,type RecordRow} from "../lib/records";
 import {visitPayload,indiaDate} from "../lib/service-visits.mjs";
 type Visit={id:string;performed_on:string;cost:number|null;notes:string|null};
-export default function ServiceHistory({db,row,readOnly,onUpdated}:{db:SupabaseClient;row:RecordRow;readOnly:boolean;onUpdated:(row:RecordRow)=>void}){
+export default function ServiceHistory({db,row,readOnly,onUpdated}:{db:AppDb;row:RecordRow;readOnly:boolean;onUpdated:(row:RecordRow)=>void}){
  const [visits,setVisits]=useState<Visit[]>([]),[date,setDate]=useState(()=>indiaDate()),[cost,setCost]=useState(""),[notes,setNotes]=useState(""),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState(""),[revision,setRevision]=useState(0),[page,setPage]=useState(0),[more,setMore]=useState(false);
  const live=useRef(true);
  useEffect(()=>{live.current=true;return()=>{live.current=false}},[]);

@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useState,type FormEvent} from "react";
-import type {SupabaseClient} from "@supabase/supabase-js";
+import type {AppDb} from "../lib/neon-client";
 import {errorMessage} from "../lib/records";
 type Member={user_id:string;email:string;role:"viewer"|"editor"};
 type Invite={id:string;email:string;role:string;expires_at:string};
-export default function FamilySharing({db,home}:{db:SupabaseClient;home:string}){
+export default function FamilySharing({db,home}:{db:AppDb;home:string}){
  const [members,setMembers]=useState<Member[]>([]),[invites,setInvites]=useState<Invite[]>([]),[email,setEmail]=useState(""),[role,setRole]=useState<"viewer"|"editor">("viewer"),[code,setCode]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[consent,setConsent]=useState(false),[version,setVersion]=useState(0);
  useEffect(()=>{let live=true;Promise.all([db.rpc("list_household_members",{p_home:home}),db.rpc("list_household_invites",{p_home:home})]).then(([m,i])=>{if(!live)return;if(m.error||i.error){setNotice((m.error||i.error)!.message);return}setMembers(m.data??[]);setInvites(i.data??[])}).catch(e=>{if(live)setNotice(errorMessage(e))});return()=>{live=false}},[db,home,version]);
  async function run(task:()=>Promise<void>){if(busy)return;setBusy(true);setNotice("");try{await task();setVersion(v=>v+1)}catch(e){setNotice(errorMessage(e))}finally{setBusy(false)}}

@@ -1,5 +1,5 @@
-import type {SupabaseClient} from "@supabase/supabase-js";
-export async function disableDevicePush(db:SupabaseClient){
+import type {AppDb} from "./neon-client";
+export async function disableDevicePush(db:AppDb){
  if(typeof navigator==="undefined"||!("serviceWorker" in navigator)||!("PushManager" in window))return;
  const registration=await navigator.serviceWorker.getRegistration("/");
  const subscription=await registration?.pushManager.getSubscription();

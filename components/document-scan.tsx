@@ -1,17 +1,15 @@
 "use client";
 import {useRef,useState,useEffect,type FormEvent} from "react";
-import type {SupabaseClient} from "@supabase/supabase-js";
 import {MAX_SCAN_BYTES,normalizeScan,type ScanResult} from "../lib/scan.mjs";
 import {validateDocument} from "../lib/documents.mjs";
 import type {Kind} from "../lib/records";
-export default function DocumentScan({db,onReview,disabled}:{db:SupabaseClient;onReview:(kind:Kind,draft:{name:string;detail:string;extra:string;date:string})=>void;disabled:boolean}){
+export default function DocumentScan({onReview,disabled}:{onReview:(kind:Kind,draft:{name:string;detail:string;extra:string;date:string})=>void;disabled:boolean}){
  const [file,setFile]=useState<File|null>(null),[consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[result,setResult]=useState<ScanResult|null>(null);
  const active=useRef<AbortController|null>(null);
  useEffect(()=>()=>active.current?.abort(),[]);
  async function scan(e:FormEvent){e.preventDefault();if(!file||!consent||busy||disabled)return;const controller=new AbortController();active.current=controller;setBusy(true);setNotice("");setResult(null);try{
  validateDocument(file);if(file.size>MAX_SCAN_BYTES)throw new Error("Scan files must be 3 MB or smaller.");
- const {data,error}=await db.auth.getSession();if(error||!data.session)throw new Error("Sign in first.");
- const response=await fetch("/api/scan",{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token,"Content-Type":file.type,"x-scan-consent":"redacted-document-v1"},body:file,signal:controller.signal});
+ const response=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":file.type,"x-scan-consent":"redacted-document-v1"},body:file,signal:controller.signal});
  const json=await response.json();if(!response.ok)throw new Error(json.error??"Scan failed.");
  if(!controller.signal.aborted){setResult(normalizeScan(json.result));setNotice("Review every extracted field. Nothing has been saved.")}
  }catch(e){if(!controller.signal.aborted)setNotice(e instanceof Error?e.message:"Scan failed.")}finally{if(!controller.signal.aborted)setBusy(false);if(active.current===controller)active.current=null}}

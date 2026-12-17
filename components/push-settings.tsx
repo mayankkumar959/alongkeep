@@ -1,11 +1,11 @@
 "use client";
 import {useEffect,useState} from "react";
-import type {SupabaseClient} from "@supabase/supabase-js";
+import type {AppDb} from "../lib/neon-client";
 import {decodeVapidKey,isAllowedPushEndpoint} from "../lib/push.mjs";
 import {disableDevicePush} from "../lib/push-client";
 import {errorMessage} from "../lib/records";
 const key=process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-export default function PushSettings({db}:{db:SupabaseClient}){
+export default function PushSettings({db}:{db:AppDb}){
  const [supported,setSupported]=useState(false),[active,setActive]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  useEffect(()=>{let live=true;const ok=window.isSecureContext&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;setSupported(ok);if(ok)navigator.serviceWorker.getRegistration("/").then(r=>r?.pushManager.getSubscription()).then(s=>{if(live)setActive(!!s)}).catch(()=>{});return()=>{live=false}},[]);
  async function enable(){if(!key||busy)return;setBusy(true);setNotice("");let sub:PushSubscription|null=null;

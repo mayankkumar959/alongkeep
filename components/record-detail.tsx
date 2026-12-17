@@ -4,8 +4,8 @@ import {config,dateOf,errorMessage,type Kind,type RecordRow} from "../lib/record
 import {daysUntil,dueStatus} from "../lib/dates.mjs";
 import {detailPayload,detailDraft,type DetailDraft} from "../lib/record-details.mjs";
 import ServiceHistory from "./service-history";
-import type {SupabaseClient} from "@supabase/supabase-js";
-export default function RecordDetail({db,kind,row,readOnly,onClose,onUpdated}:{db:SupabaseClient;kind:Kind;row:RecordRow;readOnly:boolean;onClose:()=>void;onUpdated:(row:RecordRow)=>void}){
+import type {AppDb} from "../lib/neon-client";
+export default function RecordDetail({db,kind,row,readOnly,onClose,onUpdated}:{db:AppDb;kind:Kind;row:RecordRow;readOnly:boolean;onClose:()=>void;onUpdated:(row:RecordRow)=>void}){
  const cfg=config[kind],date=dateOf(row,kind),days=daysUntil(date);
  const [draft,setDraft]=useState<DetailDraft>(()=>detailDraft(kind,row)),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[editing,setEditing]=useState(false);
  const live=useRef(true);

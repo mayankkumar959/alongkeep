@@ -1,3 +1,7 @@
+# AlongKeep — Neon development migration
+
+Current setup: see [Neon migration](docs/neon-migration.md). Configure Neon Auth and Data API using .env.example and run npm install and npm run check. The original Supabase instructions below are historical reference only, not current runtime configuration. The document vault and push scheduler are temporarily disabled while their Neon authorization is integrated. Verify actual auth and password recovery before using real records.
+
 # AlongKeep development branch
 
 The original clickable prototype remains unchanged in index.html. This branch adds a separate Next.js development MVP, not a replacement for the 39 original screens. Upstream: https://github.com/faizkhanindian676-ai/alongkeep-prototype (baseline ff8c4c8). Upstream has no visible license; obtain author permission for further distribution and retain attribution.

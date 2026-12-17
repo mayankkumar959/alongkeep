@@ -1,12 +1,12 @@
 "use client";
 import {useEffect,useState,useRef,type FormEvent} from "react";
-import type {SupabaseClient} from "@supabase/supabase-js";
+import type {AppDb} from "../lib/neon-client";
 import {reminderPayload,reminderStatus,toLocalDateTime} from "../lib/reminders.mjs";
 import {calendarReminder} from "../lib/calendar.mjs";
 type Reminder={id:string;title:string;due_at:string;completed_at:string|null};
 const columns="id,title,due_at,completed_at";
 function message(e:unknown){return e&&typeof e==="object"&&"message" in e?String(e.message):String(e)}
-export default function ReminderCenter({db,home,readOnly=false}:{db:SupabaseClient;home:string;readOnly?:boolean}){
+export default function ReminderCenter({db,home,readOnly=false}:{db:AppDb;home:string;readOnly?:boolean}){
  const [rows,setRows]=useState<Reminder[]>([]),[title,setTitle]=useState(""),[date,setDate]=useState(""),[editing,setEditing]=useState<string|null>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[showCompleted,setShowCompleted]=useState(false),[page,setPage]=useState(0),[more,setMore]=useState(false),[revision,setRevision]=useState(0);
  const mounted=useRef(true);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
