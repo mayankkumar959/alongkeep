@@ -4,7 +4,7 @@ The original clickable prototype remains unchanged in index.html. This branch ad
 
 ## Start
 1. Use Node 22 or newer. Run npm install.
-2. Create a fresh Supabase development project and apply both SQL files in supabase/migrations in filename order in its SQL editor. Review and test RLS in a disposable project first.
+2. Create a fresh Supabase development project and apply all SQL files in supabase/migrations in filename order in its SQL editor. Review and test RLS in a disposable project first.
 3. Copy .env.example to .env.local and set the public project URL and publishable key. Never add a secret/service-role key. Configure email auth and redirect URL http://localhost:3000 in Supabase.
 4. Run npm run dev, then open http://localhost:3000.
 5. Run npm test, npm run typecheck and npm run build.
@@ -13,7 +13,7 @@ The original clickable prototype remains unchanged in index.html. This branch ad
 Email/password signup and sign-in, sign-out, household creation, asset/warranty, insurance and service create/read/update/delete, and dashboard date-based due status. Data operations use Supabase with RLS; SQL defines owner/editor/viewer roles, with membership invitations disabled pending a secure flow.
 
 ## Not done / testing
-No database is connected or provisioned by this commit. No production deployment, SMS OTP, real OCR, push/WhatsApp notifications or full design migration. The old PWA service worker is not registered by the new Next app. The migration, full build and authenticated end-to-end flow must be tested before real data is entered. Use two unrelated test users to verify cross-household reads and writes are denied, and test owner/editor/viewer separately. Review health/insurance sharing privacy before enabling invitations. No dependency lockfile yet; generate and commit it during the first verified install.
+No database is connected or provisioned by this commit. No production deployment, SMS OTP, verified live OCR, push/WhatsApp notifications or full design migration. The old PWA service worker is not registered by the new Next app. The migration, full build and authenticated end-to-end flow must be tested before real data is entered. Use two unrelated test users to verify cross-household reads and writes are denied, and test owner/editor/viewer separately. Review health/insurance sharing privacy before enabling invitations. No dependency lockfile yet; generate and commit it during the first verified install.
 
 ## Document vault
 Private Supabase Storage upload, listing, authenticated download and deletion for PDF/JPEG/PNG/WebP (10 MB limit). Client validates signatures and file type, but this is not malware scanning. Test with two unrelated accounts and confirm cross-household list, download, upload and delete are blocked. Household members can read its documents under the current policy; do not enable family invitations without a separate consent and visibility review for sensitive insurance data. Delete files through the Storage API before removing a household/account; the database trigger prevents household deletion while files remain. Full account deletion workflow is not yet implemented. No private files or credentials belong in Git.
@@ -23,3 +23,6 @@ Manual reminders use the existing reminders table: add, edit, complete, reopen a
 
 ## Record management UI
 Home summary and record management live in separate components. Record lists support local search, expiry-status filtering and name/date sorting. They operate on loaded rows only; server-side record pagination and full dataset counts are pending.
+
+## Optional AI extraction
+Disabled by default. Configure ENABLE_AI_SCAN=true, a server-only GEMINI_API_KEY and a supported Gemini model in GEMINI_SCAN_MODEL after reviewing provider data terms, billing limits and privacy. The endpoint verifies Supabase user tokens, caps raw bodies at 3 MB, validates format, and consumes an atomic five-request-per-user UTC daily quota. Configure additional deployment-level rate and global spending limits before public access. Only redacted non-sensitive sample documents may be used; no real medical or personal records. Data is sent to Gemini only after explicit user consent, never automatically. Results are normalized and populate an editable draft, not automatically written to the database. Live provider calls, model compatibility, migration and end-to-end flows remain untested. API reference: https://ai.google.dev/api/generate-content .

@@ -6,6 +6,7 @@ import HomeOverview from "../components/home-overview";
 import RecordManager from "../components/record-manager";
 import DocumentVault from "../components/document-vault";
 import ReminderCenter from "../components/reminder-center";
+import DocumentScan from "../components/document-scan";
 import {type Household,type Kind,type RecordRow,config,empty,kinds,dateOf,errorMessage} from "../lib/records";
 export default function Page(){
  const [db]=useState(()=>getClient()),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false);
@@ -29,6 +30,6 @@ export default function Page(){
  {!ready?<p>Loading…</p>:!session?<section className="card"><h2>{signup?"Create account":"Welcome back"}</h2><p className="muted">Email and password authentication.</p><form onSubmit={authenticate}><label>Email<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required minLength={8} autoComplete={signup?"new-password":"current-password"} value={password} onChange={e=>setPassword(e.target.value)}/></label><button disabled={!db||busy}>{signup?"Sign up":"Sign in"}</button><button type="button" className="secondary" disabled={busy} onClick={()=>{setSignup(!signup);notify("")}}>{signup?"Already have an account?":"Create an account"}</button></form></section>:<>
  <section className="card"><h2>Your homes</h2>{homes.length>0&&<label>Choose a home<select disabled={busy||loading} value={home} onChange={e=>setHome(e.target.value)}>{homes.map(h=><option key={h.id} value={h.id}>{h.name}</option>)}</select></label>}<form onSubmit={addHome}><label>New home<input maxLength={100} required value={homeName} onChange={e=>setHomeName(e.target.value)} placeholder="e.g. Noida home"/></label><button disabled={busy||loading}>Add home</button></form></section>
  {home&&selected&&<><HomeOverview name={selected.name} rows={rows} loading={loading}/>
- <RecordManager key={userId+":"+home} kind={kind} rows={rows[kind]} draft={draft} editing={edit} loading={loading} busy={busy} onKind={k=>{setKind(k);setDraft(empty);setEdit(null)}} onDraft={setDraft} onSave={save} onCancel={()=>{setEdit(null);setDraft(empty)}} onEdit={beginEdit} onDelete={remove}/>{db&&userId&&<ReminderCenter key={"reminders:"+userId+":"+home} db={db} home={home}/>} {db&&userId&&<DocumentVault key={userId+":"+home} db={db} home={home}/>}</>}</>}
+ <RecordManager key={userId+":"+home} kind={kind} rows={rows[kind]} draft={draft} editing={edit} loading={loading} busy={busy} onKind={k=>{setKind(k);setDraft(empty);setEdit(null)}} onDraft={setDraft} onSave={save} onCancel={()=>{setEdit(null);setDraft(empty)}} onEdit={beginEdit} onDelete={remove}/>{db&&userId&&<DocumentScan key={"scan:"+userId+":"+home} db={db} disabled={busy||loading} onReview={(k,next)=>{setKind(k);setEdit(null);setDraft(next);notify("Review and save the extracted draft.",true)}}/>}{db&&userId&&<ReminderCenter key={"reminders:"+userId+":"+home} db={db} home={home}/>} {db&&userId&&<DocumentVault key={userId+":"+home} db={db} home={home}/>}</>}</>}
  </main>
 }
