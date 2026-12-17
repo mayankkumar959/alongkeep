@@ -10,13 +10,13 @@ The original clickable prototype remains unchanged in index.html. This branch ad
 5. Run npm test, npm run typecheck and npm run build.
 
 ## Included
-Email/password signup and sign-in, sign-out, household creation, asset/warranty, insurance and service create/read/update/delete, and dashboard date-based due status. Data operations use Supabase with RLS; SQL defines owner/editor/viewer roles, with membership invitations disabled pending a secure flow.
+Email/password signup and sign-in, sign-out, household creation, asset/warranty, insurance and service create/read/update/delete, and dashboard date-based due status. Data operations use Supabase with RLS; SQL defines owner/editor/viewer roles, with verified-email invitation RPCs in migration 004.
 
 ## Not done / testing
 No database is connected or provisioned by this commit. No production deployment, SMS OTP, verified live OCR, push/WhatsApp notifications or full design migration. The old PWA service worker is not registered by the new Next app. The migration, full build and authenticated end-to-end flow must be tested before real data is entered. Use two unrelated test users to verify cross-household reads and writes are denied, and test owner/editor/viewer separately. Review health/insurance sharing privacy before enabling invitations. No dependency lockfile yet; generate and commit it during the first verified install.
 
 ## Document vault
-Private Supabase Storage upload, listing, authenticated download and deletion for PDF/JPEG/PNG/WebP (10 MB limit). Client validates signatures and file type, but this is not malware scanning. Test with two unrelated accounts and confirm cross-household list, download, upload and delete are blocked. Household members can read its documents under the current policy; do not enable family invitations without a separate consent and visibility review for sensitive insurance data. Delete files through the Storage API before removing a household/account; the database trigger prevents household deletion while files remain. Full account deletion workflow is not yet implemented. No private files or credentials belong in Git.
+Private Supabase Storage upload, listing, authenticated download and deletion for PDF/JPEG/PNG/WebP (10 MB limit). Client validates signatures and file type, but this is not malware scanning. Test with two unrelated accounts and confirm cross-household list, download, upload and delete are blocked. Migration 004 makes all papers and insurance records owner-only. Delete files through the Storage API before removing a household/account; the database trigger prevents household deletion while files remain. Full account deletion workflow is not yet implemented. No private files or credentials belong in Git.
 
 ## Reminder center
 Manual reminders use the existing reminders table: add, edit, complete, reopen and delete, with local-time input converted to a UTC timestamp. Reminder lists are paginated. These are dashboard reminders only; no background scheduler, delivery channel or push notification is configured. Test with separate households and time zones before release.
@@ -29,3 +29,6 @@ Disabled by default. Configure ENABLE_AI_SCAN=true, a server-only GEMINI_API_KEY
 
 ## Calendar export
 Open reminders can be exported as individual RFC-style .ics events with UTC timestamps and a suggested 15-minute alert. Calendar applications control import and alert behavior. Export does not automatically synchronize edits/deletions or deliver a notification itself; import intentionally requires user action. Calendar export is local and does not send the reminder to a third party. Test imports on Android, iOS and desktop before release.
+
+## Family sharing
+Owners explicitly consent to sharing general records and generate a one-time 48-hour code, bound to a verified email. Only hashes are stored; send codes privately, not through Git or logs. The recipient signs in and enters the code manually. Owners can revoke pending invites, change viewer/editor roles and remove members. Insurance and documents stay owner-only; policy-linked reminders are also restricted. General reminders are shared, so never put sensitive information there. Invitations are not automatically emailed. Test expired, revoked, replayed and wrong-email codes, role changes, concurrent acceptance and cross-household data access on a disposable database. Do not enable production sharing until these tests pass.
